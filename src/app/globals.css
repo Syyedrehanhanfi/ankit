@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #7B1E1E;
+  --color-maroon-light: #9B2E2E;
+  --color-maroon-dark: #5A1212;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3D573;
+  --color-gold-dark: #A68A2A;
+  --color-cream: #FFF8F0;
+  
+  --font-playfair: var(--font-playfair);
+  --font-inter: var(--font-inter);
+
+  --shadow-luxury: 0 20px 50px rgba(123, 30, 30, 0.08);
+  --shadow-luxury-hover: 0 30px 60px rgba(123, 30, 30, 0.15);
+  --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.2);
+  --shadow-gold-hover: 0 15px 40px rgba(212, 175, 55, 0.4);
+}
+
+:root {
+  --background: #FFF8F0; /* Cream background for the whole site */
+  --foreground: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7B1E1E;
+}
+
+/* Utilities for glassmorphism */
+.glass {
+  background: rgba(255, 248, 240, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.glass-dark {
+  background: rgba(90, 18, 18, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings default to Playfair Display */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), serif;
+  letter-spacing: -0.02em;
+}
+
+.text-shadow-luxury {
+  text-shadow: 0px 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Metallic gold text accent (for dark backgrounds) */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F9E596 0%, #D4AF37 45%, #B58E24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rich high-contrast bronze-gold text accent (for light cream/white backgrounds) */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #8A6414 0%, #C59727 45%, #7A540E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle inline CSS mandala lattice watermark (zero external requests) */
+.henna-pattern-bg {
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(212, 175, 55, 0.11) 1.5px, transparent 0),
+    radial-gradient(circle at 0 0, rgba(123, 30, 30, 0.055) 1px, transparent 0),
+    radial-gradient(circle at 25px 25px, transparent 10px, rgba(212, 175, 55, 0.035) 10.5px, transparent 11px);
+  background-size: 50px 50px;
+}
+
+/* Dark maroon filigree lattice overlay */
+.henna-pattern-dark {
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(243, 213, 115, 0.09) 1.25px, transparent 0),
+    radial-gradient(circle at 0 0, rgba(212, 175, 55, 0.06) 1px, transparent 0);
+  background-size: 48px 48px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(212, 175, 55, 0.28);
+  color: #5A1212;
+}
