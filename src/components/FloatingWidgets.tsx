@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp, Phone } from "lucide-react";
 import { BUSINESS_INFO, TEL_LINK, WHATSAPP_LINK } from "@/data/business";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -13,7 +12,7 @@ export default function FloatingWidgets() {
     const toggleVisibility = () => {
       setIsVisible(window.scrollY > 300);
     };
-    window.addEventListener("scroll", toggleVisibility);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -28,23 +27,18 @@ export default function FloatingWidgets() {
     <>
       {/* Desktop Floating WhatsApp and Back to Top */}
       <div className="fixed bottom-6 right-6 z-50 hidden md:flex flex-col gap-4 items-end pointer-events-none">
-        <AnimatePresence>
-          {isVisible && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, scale: 0.5, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.5, y: 20 }}
-              onClick={scrollToTop}
-              className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/30 text-[var(--color-maroon)] hover:bg-[var(--color-cream)] transition-colors pointer-events-auto cursor-pointer"
-              aria-label="Scroll to top"
-            >
-              <ArrowUp size={20} />
-            </motion.button>
-          )}
-        </AnimatePresence>
+        {isVisible && (
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/30 text-[var(--color-maroon)] hover:bg-[var(--color-cream)] transition-all pointer-events-auto cursor-pointer"
+            aria-label="Scroll to top"
+          >
+            <ArrowUp size={20} />
+          </button>
+        )}
 
-        <motion.a
+        <a
           href={WHATSAPP_LINK}
           target="_blank"
           rel="noopener noreferrer"
@@ -54,11 +48,11 @@ export default function FloatingWidgets() {
         >
           {/* Subtle Pulse Effect */}
           <span
-            className="absolute inset-0 rounded-full bg-[#25D366] opacity-35 animate-ping"
+            className="hidden motion-safe:block absolute inset-0 rounded-full bg-[#25D366] opacity-35 animate-ping"
             style={{ animationDuration: "3s" }}
           ></span>
           <WhatsAppIcon size={28} className="text-white relative z-10" />
-        </motion.a>
+        </a>
       </div>
 
       {/* Mobile Sticky Floating Action Bar */}

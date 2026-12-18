@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { Phone, MapPin, Navigation } from "lucide-react";
 import { BUSINESS_INFO, TEL_LINK, WHATSAPP_LINK } from "@/data/business";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -9,7 +7,11 @@ const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
   BUSINESS_INFO.address.full
 )}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
-export default function Contact() {
+interface ContactProps {
+  isStandalonePage?: boolean;
+}
+
+export default function Contact({ isStandalonePage = false }: ContactProps) {
   return (
     <section
       id="contact"
@@ -21,12 +23,7 @@ export default function Contact() {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-3 mb-4"
-          >
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-14 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]"></span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="text-[var(--color-maroon)] font-semibold tracking-[0.22em] uppercase text-xs sm:text-sm">
@@ -34,49 +31,46 @@ export default function Contact() {
             </span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="w-14 h-[1px] bg-gradient-to-l from-transparent to-[var(--color-gold)]"></span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]"
-          >
-            Book Your{" "}
-            <span className="text-gold-metallic italic pr-1">Appointment</span>
-          </motion.h2>
+          {isStandalonePage ? (
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]">
+              Contact {BUSINESS_INFO.name} in{" "}
+              <span className="text-gold-metallic italic pr-1">
+                Krishna Nagar, {BUSINESS_INFO.address.city}
+              </span>
+            </h1>
+          ) : (
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]">
+              Book Your{" "}
+              <span className="text-gold-metallic italic pr-1">Appointment</span>
+            </h2>
+          )}
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-600 text-base sm:text-lg md:text-xl font-light leading-relaxed"
-          >
+          <p className="text-gray-600 text-base sm:text-lg md:text-xl font-light leading-relaxed">
             Reach out to {BUSINESS_INFO.name} in {BUSINESS_INFO.address.city}{" "}
             by phone or WhatsApp to discuss your designs, check availability,
             and confirm your booking.
-          </motion.p>
+          </p>
         </div>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Contact & Location Information Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative overflow-hidden bg-gradient-to-b from-white to-[#FFFDF9] rounded-3xl p-6 sm:p-8 md:p-10 shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/65 transition-all duration-300 flex flex-col justify-between"
-          >
+          <div className="relative overflow-hidden bg-gradient-to-b from-white to-[#FFFDF9] rounded-3xl p-6 sm:p-8 md:p-10 shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/35 hover:border-[var(--color-gold)]/65 transition-all duration-300 flex flex-col justify-between">
             <div className="absolute top-0 inset-x-10 h-1 bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent" />
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-[var(--color-maroon)] font-semibold mb-2">
-                Contact Information
-              </p>
-              <h3 className="font-playfair font-bold text-2xl sm:text-3xl text-gray-900 mb-8">
                 {BUSINESS_INFO.name}
-              </h3>
+              </p>
+              {isStandalonePage ? (
+                <h2 className="font-playfair font-bold text-2xl sm:text-3xl text-gray-900 mb-8">
+                  Call or WhatsApp for Booking
+                </h2>
+              ) : (
+                <h3 className="font-playfair font-bold text-2xl sm:text-3xl text-gray-900 mb-8">
+                  {BUSINESS_INFO.name}
+                </h3>
+              )}
 
               <div className="space-y-6 mb-8">
                 {/* Phone */}
@@ -125,9 +119,15 @@ export default function Contact() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">
-                      Address
-                    </p>
+                    {isStandalonePage ? (
+                      <h2 className="text-xs text-gray-500 font-sans font-medium uppercase tracking-wider mb-1">
+                        Business Location
+                      </h2>
+                    ) : (
+                      <p className="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">
+                        Address
+                      </p>
+                    )}
                     <p className="text-gray-900 font-medium text-sm sm:text-base leading-relaxed">
                       {BUSINESS_INFO.address.full}
                     </p>
@@ -169,16 +169,17 @@ export default function Contact() {
                 <span>Get Directions</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Map Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="bg-white rounded-3xl overflow-hidden shadow-sm border border-[var(--color-gold)]/25 flex flex-col min-h-[340px]"
-          >
+          <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-[var(--color-gold)]/25 flex flex-col min-h-[340px]">
+            {isStandalonePage && (
+              <div className="px-6 py-3.5 bg-[#FFFDF9] border-b border-[var(--color-gold)]/20">
+                <h2 className="font-playfair font-bold text-lg text-gray-900">
+                  Google Maps and Directions
+                </h2>
+              </div>
+            )}
             <iframe
               title={`${BUSINESS_INFO.name} Location Map`}
               src={MAP_EMBED_URL}
@@ -199,8 +200,43 @@ export default function Contact() {
                 Open in Maps →
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
+
+        {isStandalonePage && (
+          <div className="max-w-5xl mx-auto mt-10 pt-8 border-t border-[var(--color-gold)]/25 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-gray-600">
+            <Link
+              href="/"
+              className="text-[var(--color-maroon)] font-medium hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+            >
+              Back to Home
+            </Link>
+            <Link
+              href="/#services"
+              className="text-[var(--color-maroon)] font-medium hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+            >
+              Explore Mehndi Services
+            </Link>
+            <Link
+              href="/#packages"
+              className="text-[var(--color-maroon)] font-medium hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+            >
+              View Mehndi Packages
+            </Link>
+            <Link
+              href="/#gallery"
+              className="text-[var(--color-maroon)] font-medium hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+            >
+              Browse Mehndi Designs
+            </Link>
+            <Link
+              href="/faq"
+              className="text-[var(--color-maroon)] font-medium hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+            >
+              Booking FAQs
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

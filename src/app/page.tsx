@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -9,6 +10,13 @@ import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { BUSINESS_INFO } from "@/data/business";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${BUSINESS_INFO.websiteUrl}/`,
+  },
+};
 
 export default function Home() {
   return (

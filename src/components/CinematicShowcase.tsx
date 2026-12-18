@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { BUSINESS_INFO } from "@/data/business";
 
@@ -51,53 +50,23 @@ const showcaseVideos: ShowcaseVideo[] = [
 ];
 
 export default function CinematicShowcase() {
-  const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const rafRef = useRef<number | null>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [mutedIds, setMutedIds] = useState<Record<string, boolean>>({});
 
-  // Observe when the Video Showcase section enters or leaves the viewport
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsSectionVisible(entry.isIntersecting);
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  // Auto-play the active video when the section is visible; pause all others
-  useEffect(() => {
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-
-      if (isSectionVisible && index === activeIndex) {
-        const videoId = showcaseVideos[index].id;
-        video.muted = mutedIds[videoId] ?? true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Fallback: ensure muted autoplay if browser rejected unmuted playback
-            video.muted = true;
-            video.play().catch(() => {});
-          });
-        }
-      } else {
+  // Pause other videos if the user manually starts playing one
+  const handleManualPlay = (playingIndex: number) => {
+    setActiveIndex(playingIndex);
+    videoRefs.current.forEach((video, idx) => {
+      if (video && idx !== playingIndex && !video.paused) {
         video.pause();
       }
     });
-  }, [activeIndex, isSectionVisible, mutedIds]);
+  };
 
   // Detect the most-centered video card while scrolling horizontally
   const handleTrackScroll = useCallback(() => {
@@ -156,7 +125,6 @@ export default function CinematicShowcase() {
 
   return (
     <section
-      ref={sectionRef}
       id="videos"
       className="py-24 px-6 bg-gradient-to-b from-[#2f0808] via-[var(--color-maroon-dark)] to-[#2a0707] text-white relative overflow-hidden z-10 border-y border-[var(--color-gold)]/20"
     >
@@ -165,37 +133,32 @@ export default function CinematicShowcase() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-full bg-[var(--color-gold)]/10 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col items-center text-center mb-10 md:mb-14"
-        >
+        <div className="flex flex-col items-center text-center mb-10 md:mb-14">
           <div className="flex items-center gap-3 mb-4">
             <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]" />
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]" />
-            <h2 className="text-[var(--color-gold-light)] tracking-[0.28em] uppercase text-xs font-semibold">
+            <span className="text-[var(--color-gold-light)] tracking-[0.28em] uppercase text-xs font-semibold">
               Video Showcase
-            </h2>
+            </span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]" />
             <span className="w-12 h-[1px] bg-gradient-to-l from-transparent to-[var(--color-gold)]" />
           </div>
-          <p className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold text-white mb-5">
             Watch Our{" "}
             <span className="text-gold-gradient italic font-normal">
               Mehndi Designs
             </span>
-          </p>
+          </h2>
           <p className="text-white/75 font-light text-sm md:text-base max-w-2xl text-balance leading-relaxed">
             Explore real mehndi videos by {BUSINESS_INFO.name}, showcasing
             beautiful bridal designs, detailed cone work and customized mehndi
             art.
           </p>
-        </motion.div>
+        </div>
 
         {/* Mobile Swipe Hint */}
         <p className="lg:hidden text-center text-[11px] uppercase tracking-[0.22em] text-[var(--color-gold-light)]/85 mb-5">
-          Swipe horizontally — videos play automatically →
+          Swipe horizontally to explore videos →
         </p>
 
         {/* Unified Horizontal Reel Track (Swipeable on Mobile/Tablet, 4-Column Row on Desktop) */}
@@ -209,15 +172,11 @@ export default function CinematicShowcase() {
             const isMuted = mutedIds[video.id] ?? true;
 
             return (
-              <motion.div
+              <div
                 key={video.id}
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: index * 0.08, duration: 0.55 }}
                 onClick={() => {
                   if (activeIndex !== index) {
                     setActiveIndex(index);
@@ -240,12 +199,8 @@ export default function CinematicShowcase() {
                     loop
                     controls
                     playsInline
-                    preload="metadata"
-                    onPlay={() => {
-                      if (activeIndex !== index) {
-                        setActiveIndex(index);
-                      }
-                    }}
+                    preload="none"
+                    onPlay={() => handleManualPlay(index)}
                     className={`w-full h-full bg-black ${
                       video.orientation === "portrait"
                         ? "object-cover"
@@ -282,7 +237,7 @@ export default function CinematicShowcase() {
                     {video.subtitle}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

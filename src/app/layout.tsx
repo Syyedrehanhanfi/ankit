@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import FloatingWidgets from "@/components/FloatingWidgets";
-import IntroDoorAnimation from "@/components/IntroDoorAnimation";
 import { BUSINESS_INFO } from "@/data/business";
+import {
+  DEFAULT_OG_IMAGE,
+  OG_IMAGE_PATH,
+  buildLocalBusinessJsonLd,
+} from "@/data/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,8 +21,7 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const OG_IMAGE_PATH = "/img/WhatsApp Image 2026-12-13 at 5.53.57 PM.jpeg";
-const OG_IMAGE_URL = `${BUSINESS_INFO.websiteUrl}/img/WhatsApp%20Image%202026-12-13%20at%205.53.57%20PM.jpeg`;
+const HOME_URL = `${BUSINESS_INFO.websiteUrl}/`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_INFO.websiteUrl),
@@ -37,22 +40,12 @@ export const metadata: Metadata = {
     "Krishna Nagar Mathura Mehndi Artist",
   ],
   authors: [{ name: BUSINESS_INFO.name }],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: `${BUSINESS_INFO.name} | Bridal & Occasion Mehndi in ${BUSINESS_INFO.address.city}`,
     description: `Celebrate your special occasions with bridal, engagement, traditional, and customized mehndi designs by ${BUSINESS_INFO.name} in ${BUSINESS_INFO.address.city}.`,
-    url: BUSINESS_INFO.websiteUrl,
+    url: HOME_URL,
     siteName: BUSINESS_INFO.name,
-    images: [
-      {
-        url: OG_IMAGE_PATH,
-        width: 1600,
-        height: 1200,
-        alt: `Bridal mehndi design by ${BUSINESS_INFO.name} in ${BUSINESS_INFO.address.city}`,
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: "en_IN",
     type: "website",
   },
@@ -73,25 +66,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: BUSINESS_INFO.name,
-    image: OG_IMAGE_URL,
-    logo: `${BUSINESS_INFO.websiteUrl}${BUSINESS_INFO.logo.src}`,
-    "@id": BUSINESS_INFO.websiteUrl,
-    url: BUSINESS_INFO.websiteUrl,
-    telephone: BUSINESS_INFO.phoneInternational,
-    hasMap: BUSINESS_INFO.googleMapsUrl,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${BUSINESS_INFO.address.plusCode}, ${BUSINESS_INFO.address.street}`,
-      addressLocality: BUSINESS_INFO.address.city,
-      addressRegion: BUSINESS_INFO.address.state,
-      postalCode: BUSINESS_INFO.address.postalCode,
-      addressCountry: BUSINESS_INFO.address.countryCode,
-    },
-  };
+  const jsonLd = buildLocalBusinessJsonLd();
 
   return (
     <html
@@ -105,7 +80,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full w-full overflow-x-hidden flex flex-col font-sans">
-        <IntroDoorAnimation />
         <div className="min-h-screen flex-1">{children}</div>
         <FloatingWidgets />
       </body>

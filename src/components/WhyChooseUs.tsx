@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Sparkles, Palette, Heart } from "lucide-react";
 
 const features = [
@@ -32,13 +29,7 @@ export default function WhyChooseUs() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_60%)] pointer-events-none" />
 
       <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col items-center text-center mb-12 md:mb-14"
-        >
+        <div className="flex flex-col items-center text-center mb-12 md:mb-14">
           <div className="flex items-center gap-3 mb-3">
             <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]" />
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]" />
@@ -54,18 +45,14 @@ export default function WhyChooseUs() {
               Artistry &amp; Care
             </span>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {features.map((item, index) => {
+          {features.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.12, duration: 0.6 }}
                 className="group relative rounded-2xl bg-gradient-to-b from-[#4a0f0f]/85 to-[#2b0707]/90 backdrop-blur-md border border-[var(--color-gold)]/30 hover:border-[var(--color-gold)]/75 p-8 text-center flex flex-col items-center shadow-[0_14px_35px_rgba(0,0,0,0.3)] hover:shadow-[var(--shadow-gold)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
                 <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-gold)]/60 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
@@ -81,7 +68,7 @@ export default function WhyChooseUs() {
                 <p className="text-[var(--color-cream)]/85 font-light text-sm md:text-base leading-relaxed max-w-xs">
                   {item.description}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
         </div>

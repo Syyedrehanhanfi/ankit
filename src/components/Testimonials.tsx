@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Sparkles, PlayCircle } from "lucide-react";
 import { BUSINESS_INFO, WHATSAPP_LINK } from "@/data/business";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -18,12 +15,7 @@ export default function Testimonials() {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-3 mb-4"
-          >
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-14 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]"></span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="text-[var(--color-maroon)] font-semibold tracking-[0.22em] uppercase text-xs sm:text-sm">
@@ -31,28 +23,16 @@ export default function Testimonials() {
             </span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="w-14 h-[1px] bg-gradient-to-l from-transparent to-[var(--color-gold)]"></span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]">
             Customer{" "}
             <span className="text-gold-metallic italic pr-1">Experiences</span>
-          </motion.h2>
+          </h2>
         </div>
 
         {/* Clean Neutral Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative max-w-3xl mx-auto bg-gradient-to-b from-white to-[#FFFBF6] rounded-3xl p-8 sm:p-10 md:p-12 shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/40 text-center overflow-hidden"
-        >
+        <div className="relative max-w-3xl mx-auto bg-gradient-to-b from-white to-[#FFFBF6] rounded-3xl p-8 sm:p-10 md:p-12 shadow-[var(--shadow-luxury)] border border-[var(--color-gold)]/40 text-center overflow-hidden">
           {/* Decorative top & bottom gold hairlines */}
           <div className="absolute top-0 inset-x-12 h-1 bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent" />
           <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[var(--color-cream)] to-[#F9EBD4] border border-[var(--color-gold)]/55 flex items-center justify-center mx-auto mb-6 shadow-sm">
@@ -88,7 +68,7 @@ export default function Testimonials() {
               <span>View Mehndi Videos</span>
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

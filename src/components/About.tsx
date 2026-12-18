@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Sparkles, Palette, Heart, MapPin } from "lucide-react";
 import Image from "next/image";
 import { BUSINESS_INFO, WHATSAPP_LINK } from "@/data/business";
@@ -40,13 +37,7 @@ export default function About() {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
           {/* Left: Artist Photograph in Double-Arch Luxury Frame */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative mb-6 lg:mb-0"
-          >
+          <div className="relative mb-6 lg:mb-0">
             <div className="relative mx-auto max-w-md">
               {/* Soft warm gold glow behind arch */}
               <div className="absolute -inset-6 bg-[var(--color-gold)]/15 rounded-full blur-2xl pointer-events-none" />
@@ -80,15 +71,10 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Story, Highlights & WhatsApp CTA */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
+          <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="w-12 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]"></span>
               <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
@@ -158,7 +144,7 @@ export default function About() {
               <WhatsAppIcon size={20} className="text-[#25D366]" />
               <span>Inquire on WhatsApp</span>
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

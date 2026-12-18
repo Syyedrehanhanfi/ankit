@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
@@ -99,18 +97,26 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-playfair font-bold text-xl mb-6 text-white">
+            <h2 className="font-playfair font-bold text-xl mb-6 text-white">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-3">
-              {["Home", "About", "Services", "Gallery", "Packages"].map((item) => (
-                <li key={item}>
+              {[
+                { label: "Home", href: "/#home" },
+                { label: "About", href: "/#about" },
+                { label: "Services", href: "/#services" },
+                { label: "Gallery", href: "/gallery" },
+                { label: "Packages", href: "/#packages" },
+                { label: "FAQ", href: "/faq" },
+                { label: "Contact", href: "/contact" },
+              ].map((item) => (
+                <li key={item.label}>
                   <Link
-                    href={`/#${item.toLowerCase()}`}
+                    href={item.href}
                     className="text-gray-400 hover:text-[var(--color-gold)] transition-colors inline-flex items-center gap-2 group font-light"
                   >
                     <span className="w-0 h-[1px] bg-[var(--color-gold)] transition-all duration-300 group-hover:w-4"></span>
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -119,22 +125,25 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-playfair font-bold text-xl mb-6 text-white">
+            <h2 className="font-playfair font-bold text-xl mb-6 text-white">
               Our Services
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {[
-                "Bridal Mehndi",
-                "Wedding Families",
-                "Engagement Mehndi",
-                "Festive & Occasion Mehndi",
-                "Custom Portrait Mehndi",
+                { label: "Bridal Mehndi", href: "/bridal-mehndi-mathura" },
+                { label: "Wedding Families", href: "/#services" },
+                { label: "Engagement Mehndi", href: "/engagement-mehndi-mathura" },
+                { label: "Festive & Occasion Mehndi", href: "/#services" },
+                { label: "Custom Portrait Mehndi", href: "/customized-mehndi-mathura" },
               ].map((item) => (
-                <li key={item}>
-                  <span className="text-gray-400 font-light flex items-center gap-2">
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-gray-400 hover:text-[var(--color-gold)] transition-colors font-light flex items-center gap-2"
+                  >
                     <span className="w-1 h-1 rounded-full bg-[var(--color-gold)]/50"></span>
-                    {item}
-                  </span>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -142,9 +151,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-playfair font-bold text-xl mb-6 text-white">
+            <h2 className="font-playfair font-bold text-xl mb-6 text-white">
               Contact Info
-            </h4>
+            </h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-[var(--color-gold)] shrink-0 mt-1" />

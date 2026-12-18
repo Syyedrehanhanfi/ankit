@@ -1,7 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BUSINESS_INFO, getWhatsAppLink } from "@/data/business";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -10,7 +8,10 @@ interface ServiceItem {
   title: string;
   description: string;
   image: string;
+  imageAlt: string;
   objectPosition?: string;
+  href?: string;
+  linkLabel?: string;
 }
 
 const services: ServiceItem[] = [
@@ -19,20 +20,30 @@ const services: ServiceItem[] = [
     description:
       "Intricate full-hand and forearm bridal mehndi featuring detailed motifs, fine patterns, and graceful finishing crafted for your wedding day.",
     image: "/img/WhatsApp Image 2026-12-13 at 5.50.31 PM.jpeg",
+    imageAlt:
+      "Full-hand and forearm bridal mehndi design with bride and groom figures, swans, and palace domes",
     objectPosition: "object-center",
+    href: "/bridal-mehndi-mathura",
+    linkLabel: "Explore Bridal Mehndi in Mathura",
   },
   {
     title: "Engagement Mehndi",
     description:
       "Elegant floral, lotus, and mandala mehndi designs tailored for ring ceremonies, roka functions, and pre-wedding celebrations.",
     image: "/img/WhatsApp Image 2026-12-13 at 5.48.27 PM.jpeg",
+    imageAlt:
+      "Back-hand and forearm engagement mehndi design with lotus motifs, scalloped arches, and leafy finger patterns",
     objectPosition: "object-center",
+    href: "/engagement-mehndi-mathura",
+    linkLabel: "Explore Engagement Mehndi in Mathura",
   },
   {
     title: "Traditional Mehndi",
     description:
       "Classic Indian mehndi artistry featuring peacocks, elephants, palace domes, and heritage borders inspired by timeless wedding traditions.",
     image: "/img/WhatsApp Image 2026-12-13 at 5.48.46 PM.jpeg",
+    imageAlt:
+      "Traditional mehndi design on both arms featuring peacocks, palace domes, elephant motifs, and jaali patterns",
     objectPosition: "object-center",
   },
   {
@@ -40,13 +51,19 @@ const services: ServiceItem[] = [
     description:
       "Bespoke couple portraits, dulha-dulhan figures, initials, and personalized calligraphy designed to celebrate your story.",
     image: "/img/WhatsApp Image 2026-12-13 at 5.53.57 PM.jpeg",
+    imageAlt:
+      "Open-palm couple portrait mehndi design with lotus finger tips and patterned wrist cuff",
     objectPosition: "object-center",
+    href: "/customized-mehndi-mathura",
+    linkLabel: "Explore Customized & Portrait Mehndi",
   },
   {
     title: "Wedding & Special Occasion Mehndi",
     description:
       "Thoughtfully crafted mehndi for wedding ceremonies, family members, Haldi functions, and festive gatherings in Mathura.",
     image: "/img/WhatsApp Image 2026-12-13 at 5.50.33 PM.jpeg",
+    imageAlt:
+      "Woman displaying full-hand and forearm wedding mehndi featuring kalash, swan, and palace dome patterns",
     objectPosition: "object-[center_45%]",
   },
 ];
@@ -57,12 +74,7 @@ export default function Services() {
       <div className="container mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-3 mb-4"
-          >
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-14 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]"></span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="text-[var(--color-maroon)] font-semibold tracking-[0.22em] uppercase text-xs sm:text-sm">
@@ -70,32 +82,20 @@ export default function Services() {
             </span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="w-14 h-[1px] bg-gradient-to-l from-transparent to-[var(--color-gold)]"></span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-6 leading-[1.15]">
             Luxury Mehndi{" "}
             <span className="text-gold-metallic italic pr-1">
               Services
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-600 text-lg md:text-xl font-light leading-relaxed"
-          >
+          <p className="text-gray-600 text-lg md:text-xl font-light leading-relaxed">
             From bridal artistry to traditional and customized designs,{" "}
             {BUSINESS_INFO.name} crafts bespoke mehndi for every celebration in{" "}
             {BUSINESS_INFO.address.city}.
-          </motion.p>
+          </p>
         </div>
 
         {/* Services Grid — centered wrap so 5 items balance cleanly on desktop */}
@@ -106,29 +106,21 @@ export default function Services() {
             );
 
             return (
-              <motion.div
+              <div
                 key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  delay: index * 0.08,
-                  duration: 0.65,
-                  ease: "easeOut",
-                }}
-                className="group relative rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(90,18,18,0.06)] hover:shadow-[var(--shadow-luxury-hover)] transition-all duration-500 bg-white border border-[var(--color-gold)]/25 hover:border-[var(--color-gold)]/75 flex flex-col w-full md:w-[calc(50%-1.125rem)] lg:w-[calc(33.333%-1.5rem)] hover:-translate-y-2"
+                className="group relative rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(90,18,18,0.06)] hover:shadow-[var(--shadow-luxury-hover)] transition-all duration-500 motion-reduce:transition-none bg-white border border-[var(--color-gold)]/25 hover:border-[var(--color-gold)]/75 flex flex-col w-full md:w-[calc(50%-1.125rem)] lg:w-[calc(33.333%-1.5rem)] hover:-translate-y-2 motion-reduce:hover:translate-y-0"
               >
                 {/* Image Container */}
                 <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden w-full shrink-0 bg-[#1a0a0a]">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent group-hover:opacity-75 transition-opacity duration-500 z-10" />
                   <Image
                     src={service.image}
-                    alt={`${service.title} by ${BUSINESS_INFO.name}`}
+                    alt={service.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className={`object-cover ${
                       service.objectPosition ?? "object-center"
-                    } transform transition-transform duration-1000 ease-out group-hover:scale-105`}
+                    } transform transition-transform duration-1000 motion-reduce:transition-none ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100`}
                   />
 
                   {/* Number Badge */}
@@ -152,7 +144,7 @@ export default function Services() {
                     {service.description}
                   </p>
 
-                  <div className="mt-6 sm:mt-7">
+                  <div className="mt-6 sm:mt-7 flex flex-col items-center gap-3">
                     <a
                       href={whatsappHref}
                       target="_blank"
@@ -165,9 +157,17 @@ export default function Services() {
                       <span>Inquire on WhatsApp</span>
                       <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                     </a>
+                    {service.href && (
+                      <Link
+                        href={service.href}
+                        className="text-xs sm:text-sm font-medium text-[var(--color-maroon)] hover:text-[var(--color-gold-dark)] underline underline-offset-4"
+                      >
+                        {service.linkLabel ?? `Explore ${service.title}`} →
+                      </Link>
+                    )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

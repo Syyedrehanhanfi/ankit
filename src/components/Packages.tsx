@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { Check, Sparkles } from "lucide-react";
 import { BUSINESS_INFO, getWhatsAppLink } from "@/data/business";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -56,12 +54,7 @@ export default function Packages() {
       <div className="container mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-3 mb-4"
-          >
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-14 h-[1px] bg-gradient-to-r from-transparent to-[var(--color-gold)]"></span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="text-[var(--color-maroon)] font-semibold tracking-[0.22em] uppercase text-xs sm:text-sm">
@@ -69,30 +62,18 @@ export default function Packages() {
             </span>
             <span className="w-1.5 h-1.5 rotate-45 bg-[var(--color-gold)]"></span>
             <span className="w-14 h-[1px] bg-gradient-to-l from-transparent to-[var(--color-gold)]"></span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-5 leading-[1.15]"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 mb-5 leading-[1.15]">
             Mehndi Service{" "}
             <span className="text-gold-metallic italic pr-1">Packages</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-600 text-base md:text-lg font-light leading-relaxed"
-          >
+          <p className="text-gray-600 text-base md:text-lg font-light leading-relaxed">
             Explore bridal and occasion mehndi options by {BUSINESS_INFO.name}{" "}
             in {BUSINESS_INFO.address.city}. Contact us on WhatsApp to discuss
             your design preferences and receive a personalized quote.
-          </motion.p>
+          </p>
         </div>
 
         {/* Pricing / Package Cards */}
@@ -105,16 +86,8 @@ export default function Packages() {
             );
 
             return (
-              <motion.div
+              <div
                 key={pkg.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  delay: index * 0.1,
-                  duration: 0.65,
-                  ease: "easeOut",
-                }}
                 className={`relative rounded-3xl p-7 sm:p-8 md:p-9 flex flex-col h-full transition-all duration-300 ${
                   pkg.featured
                     ? "bg-gradient-to-b from-[var(--color-maroon-dark)] via-[var(--color-maroon)] to-[#3b0a0a] text-white shadow-[0_24px_55px_rgba(90,18,18,0.28)] border-2 border-[var(--color-gold)] md:-translate-y-3 hover:shadow-[var(--shadow-gold)]"
@@ -257,23 +230,38 @@ export default function Packages() {
                   <WhatsAppIcon size={18} />
                   <span>{pkg.offer ? "Claim Offer & Book" : "Contact for Pricing"}</span>
                 </a>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.35 }}
-          className="text-center mt-14 max-w-2xl mx-auto"
-        >
+        <div className="text-center mt-14 max-w-2xl mx-auto">
           <p className="text-gray-500 font-light italic text-sm">
             * Pricing depends on design intricacy, coverage area, and event
-            requirements. Contact {BUSINESS_INFO.name} directly for details.
+            requirements.{" "}
+            <Link
+              href="/bridal-mehndi-mathura"
+              className="text-[var(--color-maroon)] font-medium not-italic underline underline-offset-4 hover:text-[var(--color-gold-dark)]"
+            >
+              View Bridal Mehndi in Mathura details
+            </Link>
+            ,{" "}
+            <Link
+              href="/contact"
+              className="text-[var(--color-maroon)] font-medium not-italic underline underline-offset-4 hover:text-[var(--color-gold-dark)]"
+            >
+              contact {BUSINESS_INFO.name}
+            </Link>{" "}
+            directly, or read our{" "}
+            <Link
+              href="/faq"
+              className="text-[var(--color-maroon)] font-medium not-italic underline underline-offset-4 hover:text-[var(--color-gold-dark)]"
+            >
+              mehndi booking FAQs
+            </Link>
+            .
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

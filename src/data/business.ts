@@ -49,8 +49,7 @@ export const BUSINESS_INFO: BusinessInfo = {
     "Hi Ankit Mehandi Artist, I would like to inquire about mehndi services and booking.",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=GM25%2B5W2%2C+Main+Market%2C+Krishna+Nagar%2C+Mathura%2C+Uttar+Pradesh+281001%2C+India",
-  // Placeholder domain until the production domain is finalized
-  websiteUrl: "https://www.ankitmehandiartist.com",
+  websiteUrl: "https://www.ankitmehandiartist.online",
   instagram: null,
   email: null,
   logo: {
